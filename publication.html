@@ -32,7 +32,7 @@ permalink: /publication.html
     <h3 class="publication-title">{{ publication.title }}</h3>
     <p class="publication-authors">{{ publication.authors }}</p>
     <p class="publication-abstract">
-      {{ publication.content | strip_html | normalize_whitespace | truncatewords: 55 }}
+      {{ publication.content | strip_html | normalize_whitespace }}
     </p>
  
   </article>

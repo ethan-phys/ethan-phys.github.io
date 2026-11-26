@@ -1,0 +1,22 @@
+{% comment %}
+Nav links for every page with layout "page": CV, Blog, Presentations, Publications.
+Shared by the header and the slide-out menu. Text only — the CV icon already
+spelled "CV", so pairing it with a label read "CV CV".
+{% endcomment %}
+{% for page in site.pages %}
+  {% if page.layout == "page" %}
+    {% assign nav_url = page.url %}
+    {% unless nav_url contains '.html' %}
+      {% assign nav_url = nav_url | append: '.html' %}
+    {% endunless %}
+
+    {% assign nav_label = page.title %}
+    {% if page.title == "Presentation" %}
+      {% assign nav_label = "Presentations" %}
+    {% elsif page.title == "Publication" %}
+      {% assign nav_label = "Publications" %}
+    {% endif %}
+
+    <a href="{{ nav_url | relative_url }}" title="{{ nav_label }}">{{ nav_label }}</a>
+  {% endif %}
+{% endfor %}
