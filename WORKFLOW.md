@@ -27,3 +27,20 @@ Recommended workflow:
 3. Review the new files in `_publications/`.
 4. Run your Jekyll build/preview.
 5. Commit and push.
+
+## Home Page Photos
+
+The portrait on the home page is a slideshow built from `img/photos/`. To add a
+picture, drop the file in and commit — there is no HTML to edit:
+
+```text
+img/photos/01-portrait.jpg     (already there)
+img/photos/02-anything.jpg     (new slide)
+```
+
+- Order is the filename sorted as text, so keep the number zero-padded: `01`, `02`, ... `10`.
+- `.jpg`, `.png` and `.webp` all work.
+- Photos are cropped to a 2:3 portrait frame; a portrait shot fills it best.
+- One photo means no dots and no rotation. Two or more adds dot navigation.
+- Slides advance every 5 s, pause on hover/focus, and stay still when the
+  visitor has `prefers-reduced-motion` set.

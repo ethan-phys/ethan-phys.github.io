@@ -1,7 +1,7 @@
 {% comment %}
 Nav links for every page with layout "page": CV, Blog, Presentations, Publications.
-Shared by the header and the slide-out menu. Text only — the CV icon already
-spelled "CV", so pairing it with a label read "CV CV".
+Shared by the header (icons=true, icon only) and the slide-out menu (text labels).
+Icon-only links keep a title and aria-label so they are not mute to a screen reader.
 {% endcomment %}
 {% for page in site.pages %}
   {% if page.layout == "page" %}
@@ -10,13 +10,26 @@ spelled "CV", so pairing it with a label read "CV CV".
       {% assign nav_url = nav_url | append: '.html' %}
     {% endunless %}
 
+    {% assign nav_icon = "" %}
     {% assign nav_label = page.title %}
-    {% if page.title == "Presentation" %}
+    {% if page.title == "CV" %}
+      {% assign nav_icon = "cv.svg" %}
+    {% elsif page.title == "Blog" %}
+      {% assign nav_icon = "blog.svg" %}
+    {% elsif page.title == "Presentation" %}
+      {% assign nav_icon = "presentation.svg" %}
       {% assign nav_label = "Presentations" %}
     {% elsif page.title == "Publication" %}
+      {% assign nav_icon = "publication.svg" %}
       {% assign nav_label = "Publications" %}
     {% endif %}
 
-    <a href="{{ nav_url | relative_url }}" title="{{ nav_label }}">{{ nav_label }}</a>
+    {% if include.icons %}
+      <a class="nav-icon-link" href="{{ nav_url | relative_url }}" title="{{ nav_label }}" aria-label="{{ nav_label }}">
+        {% if nav_icon != "" %}<img class="nav-icon" src="{{ "/img/" | append: nav_icon | relative_url }}" alt="" width="16">{% endif %}
+      </a>
+    {% else %}
+      <a href="{{ nav_url | relative_url }}" title="{{ nav_label }}">{{ nav_label }}</a>
+    {% endif %}
   {% endif %}
 {% endfor %}
