@@ -44,7 +44,7 @@ This site is based on the original **Monochrome** Jekyll theme by **Dyuti Barma*
 - Original theme author: [Dyuti Barma](https://github.com/dyutibarma)
 - Original theme: [Monochrome](https://dyutibarma.github.io/monochrome/)
 
-This repository was further adapted into a personal academic site by **Yu-Cheng Qiu**, with additional development and editing support from **OpenAI Codex**.
+This repository was further adapted into a personal academic site by **Yu-Cheng Qiu**, with additional development and editing support from **OpenAI Codex** and **DeepSeek Harness** (DeepSeek).
 
 ## License
 
