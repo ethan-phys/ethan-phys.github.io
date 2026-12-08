@@ -12,6 +12,10 @@ baseurl: "" # Leave empty for a root-site deployment
 markdown: kramdown
 source: .
 destination: ./_site
+# Publish posts dated today. The CI runner builds in UTC, so without this a
+# post written in a UTC+ timezone is treated as future-dated and silently
+# dropped from the site.
+future: true
 permalink: /:title.html
 paginate: 8
 paginate_path: /page:num/
